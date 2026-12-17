@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProductionBatch } from './ProductionBatch.js';
-import type { MaintenanceSchedule } from './MaintenanceSchedule.js';
-import type { SafetyConcern } from './SafetyConcern.js';
+import type { Isic2030ConceptNode } from './Isic2030ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,34 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SpinningLine {
+export namespace Isic2030CrosswalkEdge {
   export type PropertyKeys =
-    | 'capacityTonPerDay'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOperational'
-    | 'lastMaintenanceAt'
-    | 'lineCode'
-    | 'lineType'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly maintenanceRecords: MaintenanceSchedule.ObjectSet;
-    readonly producedBatches: ProductionBatch.ObjectSet;
-    readonly safetyConcerns: SafetyConcern.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isic2030ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapacityTonPerDay'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capacityTonPerDay: $PropType['double'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -54,15 +58,15 @@ export namespace SpinningLine {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EntityId'
+     *   display name: 'EgressPermitted'
      */
-    readonly entityId: $PropType['string'];
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -78,27 +82,33 @@ export namespace SpinningLine {
     /**
      *   property status: active
      *
-     *   display name: 'IsOperational'
+     *   display name: 'MappingRelation'
      */
-    readonly isOperational: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lineCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LineType'
+     *   display name: 'TargetConceptCode'
      */
-    readonly lineType: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -114,35 +124,35 @@ export namespace SpinningLine {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SpinningLine, SpinningLine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic2030CrosswalkEdge, Isic2030CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpinningLine.Props = keyof SpinningLine.Props,
-  > = $Osdk.Instance<SpinningLine, OPTIONS, K>;
+    K extends keyof Isic2030CrosswalkEdge.Props = keyof Isic2030CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic2030CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SpinningLine.Props = keyof SpinningLine.Props,
+    K extends keyof Isic2030CrosswalkEdge.Props = keyof Isic2030CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SpinningLine extends $ObjectTypeDefinition {
+export interface Isic2030CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SpinningLine';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isic2030CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SpinningLine.ObjectSet;
-    props: SpinningLine.Props;
-    linksType: SpinningLine.Links;
-    strictProps: SpinningLine.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'SpinningLine';
-    description: 'A physical production line (spinning, extrusion, or drawing) within the plant that converts polymer or cellulose dope into fibre.';
-    displayName: 'Spinning / Extrusion Line';
+    objectSet: Isic2030CrosswalkEdge.ObjectSet;
+    props: Isic2030CrosswalkEdge.Props;
+    linksType: Isic2030CrosswalkEdge.Links;
+    strictProps: Isic2030CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic2030CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-2030 concepts to external registries.';
+    displayName: 'ISIC-2030 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -150,26 +160,30 @@ export interface SpinningLine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceRecords: $ObjectMetadata.Link<MaintenanceSchedule, true>;
-      producedBatches: $ObjectMetadata.Link<ProductionBatch, true>;
-      safetyConcerns: $ObjectMetadata.Link<SafetyConcern, true>;
+      sourceConcept: $ObjectMetadata.Link<Isic2030ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapacityTonPerDay'
+       *   display name: 'CanonicalTargetId'
        */
-      capacityTonPerDay: $PropertyDef<'double', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,15 +193,15 @@ export interface SpinningLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EntityId'
+       *   display name: 'EgressPermitted'
        */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,27 +217,33 @@ export interface SpinningLine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOperational'
+       *   display name: 'MappingRelation'
        */
-      isOperational: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      lineCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LineType'
+       *   display name: 'TargetConceptCode'
        */
-      lineType: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,21 +257,21 @@ export interface SpinningLine extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.SpinningLine';
+    rid: 'ri.Isic2030CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SpinningLine = {
+export const Isic2030CrosswalkEdge = {
   type: 'object',
-  apiName: 'SpinningLine',
+  apiName: 'Isic2030CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SpinningLine',
+    rid: 'ri.Isic2030CrosswalkEdge',
   },
-} satisfies SpinningLine & { internalDoNotUseMetadata: { rid: string } } as SpinningLine;
+} satisfies Isic2030CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic2030CrosswalkEdge;
